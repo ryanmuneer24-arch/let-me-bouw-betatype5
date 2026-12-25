@@ -1,0 +1,1 @@
+Open index.html for Dutch or en.html for English. Use the NL | EN language switch in the header. Both pages use the same seven photos and local chatbot, without an API key. Keep the fotos folder next to the HTML files.

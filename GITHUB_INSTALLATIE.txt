@@ -1,0 +1,24 @@
+LET ME BOUW - GITHUB PAGES
+
+Upload de INHOUD van dit ZIP-bestand naar de root van je GitHub-repository, niet het ZIP-bestand zelf.
+
+De structuur moet zijn:
+index.html
+en.html
+LEESMIJ.txt
+fotos/
+  bad-3.jpg
+  bvad4.jpg
+  bad2.jpg
+  bad1.jpg
+  bad.jpg
+  bad7.jpg
+  bad67.jpg
+
+LET OP:
+- GitHub Pages is hoofdlettergevoelig: fotos is niet hetzelfde als Fotos.
+- Houd index.html, en.html en de map fotos in dezelfde repositorymap.
+- De foto bad 3.jpg is in dit pakket als bad-3.jpg opgenomen, passend bij de verwijzing in beide HTML-bestanden.
+- Ga naar Settings > Pages en kies de juiste branch en map voor publicatie.
+- Controleer na publicatie of je project-URL /fotos/bad-3.jpg een foto toont.
+- Wacht tot GitHub Pages de nieuwe commit heeft gepubliceerd; ververs daarna met Ctrl+F5.
