@@ -1936,7 +1936,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
                     Technisch vakmanschap, met aandacht voor jouw thuis.
                 </h1>
                 <p class="mt-6 text-base sm:text-lg text-cream/80 leading-relaxed max-w-2xl">
-                    Met een studie civiele techniek en 8 jaar praktijkervaring bouw ik aan het huis waar je weer verliefd op wordt.
+                    Met een studie civiele techniek en <span data-years-base="8">8</span> jaar praktijkervaring bouw ik aan het huis waar je weer verliefd op wordt.
                 </p>
                 <div class="mt-10 flex flex-col sm:flex-row gap-4">
                     <a href="#afspraak" class="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-espresso font-semibold px-7 py-3.5 rounded-lg transition-all shadow-lg text-center">
@@ -1966,7 +1966,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
                     </h2>
                     <div class="w-16 h-0.5 bg-gold my-6"></div>
                     <p class="text-espresso/80 leading-relaxed text-base sm:text-lg">
-                        Vijftien jaar geleden studeerde ik <strong class="text-espresso font-semibold">civiele techniek</strong>. Die technische basis – inzicht in constructies, materialen en nauwkeurig werken – neem ik nog elke dag mee de klusvloer op. Inmiddels werk ik al <strong class="text-espresso font-semibold">8 jaar met veel passie in het klusbedrijf</strong>, waar ik talloze woningen, badkamers, keukens en ruimtes heb mogen vernieuwen en verbeteren.
+                        <span data-years-base="16">16</span> jaar geleden studeerde ik <strong class="text-espresso font-semibold">civiele techniek</strong>. Die technische basis – inzicht in constructies, materialen en nauwkeurig werken – neem ik nog elke dag mee de klusvloer op. Inmiddels werk ik al <strong class="text-espresso font-semibold"><span data-years-base="8">8</span> jaar met veel passie in het klusbedrijf</strong>, waar ik talloze woningen, badkamers, keukens en ruimtes heb mogen vernieuwen en verbeteren.
                     </p>
                     <p class="mt-4 text-espresso/80 leading-relaxed text-base sm:text-lg">
                         Toen mijn dochter werd geboren, besloot ik de stap te zetten om volledig zelfstandig aan de slag te gaan. Voor mij betekent <strong class="text-espresso font-semibold">Let me bouw</strong> niet zomaar een klus klaren, maar werken met aandacht, eerlijkheid en trots – alsof ik aan mijn eigen huis werk.
@@ -2037,7 +2037,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
-                    <h3 class="font-serif text-xl text-espresso font-semibold mb-2">8 jaar praktijkervaring</h3>
+                    <h3 class="font-serif text-xl text-espresso font-semibold mb-2"><span data-years-base="8">8</span> jaar praktijkervaring</h3>
                     <p class="text-sm text-espresso/75 leading-relaxed">Van complete badkamer- en woningrenovaties tot de kleinste klussen in huis – ervaring met uiteenlopende projecten.</p>
                 </div>
                 <!-- Kaart 3 -->
@@ -2410,6 +2410,18 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
             initServices();
             initMobileMenu();
         });
-    </script>
+    
+        // Jaarcijfers schuiven automatisch op op 1 juli van elk nieuw jaar.
+        // Basis: 2026 = 16 jaar sinds studie en 8 jaar praktijkervaring.
+        function updateExperienceYears() {
+            const today = new Date();
+            const extraYears = Math.max(0, today.getFullYear() - 2026 - (today.getMonth() < 6 ? 1 : 0));
+            document.querySelectorAll('[data-years-base]').forEach(el => {
+                const base = Number(el.getAttribute('data-years-base'));
+                if (Number.isFinite(base)) el.textContent = String(base + extraYears);
+            });
+        }
+        updateExperienceYears();
+</script>
 </body>
 </html>

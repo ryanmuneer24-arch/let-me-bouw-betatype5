@@ -1931,7 +1931,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
                     Technical craftsmanship, with care for your home.
                 </h1>
 <p class="mt-6 text-base sm:text-lg text-cream/80 leading-relaxed max-w-2xl">
-                    With a background in civil engineering and eight years of hands-on experience, I help create a home you will love again.
+                    With a background in civil engineering and <span data-years-base="8">8</span> years of hands-on experience, I help create a home you will love again.
                 </p>
 <div class="mt-10 flex flex-col sm:flex-row gap-4">
 <a class="inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-espresso font-semibold px-7 py-3.5 rounded-lg transition-all shadow-lg text-center" href="#afspraak">
@@ -1960,7 +1960,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
                     </h2>
 <div class="w-16 h-0.5 bg-gold my-6"></div>
 <p class="text-espresso/80 leading-relaxed text-base sm:text-lg">
-                        Fifteen years ago, I studied <strong class="text-espresso font-semibold">civil engineering</strong>. I still bring that technical foundation, an understanding of structures, materials and precision, to every job. I now have <strong class="text-espresso font-semibold">eight years of hands-on experience in renovation and handyman work</strong>, helping improve and renovate many homes, bathrooms, kitchens and living spaces.
+                        <span data-years-base="16">16</span> years ago, I studied <strong class="text-espresso font-semibold">civil engineering</strong>. I still bring that technical foundation, an understanding of structures, materials and precision, to every job. I now have <strong class="text-espresso font-semibold"><span data-years-base="8">8</span> years of hands-on experience in renovation and handyman work</strong>, helping improve and renovate many homes, bathrooms, kitchens and living spaces.
                     </p>
 <p class="mt-4 text-espresso/80 leading-relaxed text-base sm:text-lg">
                         When my daughter was born, I decided to become fully self-employed. To me, <strong class="text-espresso font-semibold">Let me bouw</strong> means more than finishing a job. It means working with care, honesty and pride, as if I were working on my own home.
@@ -2029,7 +2029,7 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
 <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path>
 </svg>
 </div>
-<h3 class="font-serif text-xl text-espresso font-semibold mb-2">8 years of experience</h3>
+<h3 class="font-serif text-xl text-espresso font-semibold mb-2"><span data-years-base="8">8</span> years of experience</h3>
 <p class="text-sm text-espresso/75 leading-relaxed">Experience across projects, from full bathroom and home renovations to smaller household jobs.</p>
 </div>
 <!-- Kaart 3 -->
@@ -2394,6 +2394,18 @@ button, input:where([type='button'], [type='reset'], [type='submit']), ::file-se
             initServices();
             initMobileMenu();
         });
-    </script>
+    
+        // Jaarcijfers schuiven automatisch op op 1 juli van elk nieuw jaar.
+        // Basis: 2026 = 16 jaar sinds studie en 8 jaar praktijkervaring.
+        function updateExperienceYears() {
+            const today = new Date();
+            const extraYears = Math.max(0, today.getFullYear() - 2026 - (today.getMonth() < 6 ? 1 : 0));
+            document.querySelectorAll('[data-years-base]').forEach(el => {
+                const base = Number(el.getAttribute('data-years-base'));
+                if (Number.isFinite(base)) el.textContent = String(base + extraYears);
+            });
+        }
+        updateExperienceYears();
+</script>
 </body>
 </html>
